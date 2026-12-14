@@ -1478,42 +1478,20 @@ mod test {
     fn test_into_strv() {
         let items = ["str1", "str2", "str3", "str4"];
 
-        items[..].run_with_strv(|s| unsafe {
-            assert!(s.get_unchecked(4).is_null());
+        let check = |s: &[*mut c_char]| {
             assert_eq!(s.len(), items.len());
-            let s = StrV::from_glib_borrow(s.as_ptr() as *const *const c_char);
-            assert_eq!(s, items);
-        });
+            // The Rust slice excludes the terminator. The C representation
+            // includes it, so verify its position via the null-terminated scan.
+            let borrowed = unsafe { StrV::from_glib_borrow(s.as_ptr() as *const *const c_char) };
+            assert_eq!(borrowed.len(), s.len());
+            assert_eq!(borrowed, items);
+        };
 
-        Vec::from(&items[..]).run_with_strv(|s| unsafe {
-            assert!(s.get_unchecked(4).is_null());
-            assert_eq!(s.len(), items.len());
-            let s = StrV::from_glib_borrow(s.as_ptr() as *const *const c_char);
-            assert_eq!(s, items);
-        });
-
-        StrV::from(&items[..]).run_with_strv(|s| unsafe {
-            assert!(s.get_unchecked(4).is_null());
-            assert_eq!(s.len(), items.len());
-            let s = StrV::from_glib_borrow(s.as_ptr() as *const *const c_char);
-            assert_eq!(s, items);
-        });
-
-        let v = items.iter().copied().map(String::from).collect::<Vec<_>>();
-        items.run_with_strv(|s| unsafe {
-            assert!(s.get_unchecked(4).is_null());
-            assert_eq!(s.len(), v.len());
-            let s = StrV::from_glib_borrow(s.as_ptr() as *const *const c_char);
-            assert_eq!(s, items);
-        });
-
-        let v = items.iter().copied().map(GString::from).collect::<Vec<_>>();
-        items.run_with_strv(|s| unsafe {
-            assert!(s.get_unchecked(4).is_null());
-            assert_eq!(s.len(), v.len());
-            let s = StrV::from_glib_borrow(s.as_ptr() as *const *const c_char);
-            assert_eq!(s, items);
-        });
+        items[..].run_with_strv(check);
+        Vec::from(&items[..]).run_with_strv(check);
+        StrV::from(&items[..]).run_with_strv(check);
+        items.map(String::from).run_with_strv(check);
+        items.map(GString::from).run_with_strv(check);
     }
 
     #[test]

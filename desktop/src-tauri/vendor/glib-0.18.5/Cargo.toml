@@ -83,6 +83,7 @@ package = "gio-sys"
 
 [dependencies.glib-macros]
 version = "0.18"
+path = "../glib-macros-0.18.5"
 
 [dependencies.gobject_ffi]
 version = "0.18"

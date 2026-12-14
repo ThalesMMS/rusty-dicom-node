@@ -882,25 +882,14 @@ impl<T: TransparentPtrType> PtrSlice<T> {
     }
 
     // rustdoc-stripper-ignore-next
-    /// Shortens the slice by keeping the last `len` items.
+    /// Shortens the slice by keeping the first `len` items.
     ///
     /// If there are fewer than `len` items then this has no effect.
     #[inline]
     pub fn truncate(&mut self, len: usize) {
-        if self.len <= len {
-            return;
-        }
-
-        unsafe {
-            while self.len > len {
-                self.len -= 1;
-                let p = self.ptr.as_ptr().add(self.len);
-                ptr::drop_in_place::<T>(p as *mut T);
-                ptr::write(
-                    p,
-                    Ptr::from(ptr::null_mut::<<T as GlibPtrDefault>::GlibType>()),
-                );
-            }
+        // Restore the null terminator before running each item's destructor.
+        while self.len > len {
+            drop(self.pop());
         }
     }
 }
@@ -1284,6 +1273,14 @@ mod test {
         assert_eq!(slice.len(), 4);
 
         let slice2 = crate::Slice::from(slice.clone());
+
+        let mut shortened = slice.clone();
+        shortened.truncate(2);
+        assert_eq!(shortened.len(), 2);
+        assert_eq!(shortened[1].message(), "Failed 2");
+        assert!(unsafe { shortened.as_ptr().add(2).read().is_null() });
+        shortened.truncate(0);
+        assert!(shortened.is_empty());
 
         for (a, b) in Iterator::zip(items.iter(), slice.into_iter()) {
             assert_eq!(a.message(), b.message());

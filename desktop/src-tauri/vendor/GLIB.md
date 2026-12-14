@@ -7,13 +7,25 @@ can use a fixed release.
 
 The source is the [glib 0.18.5 crate](https://static.crates.io/crates/glib/glib-0.18.5.crate)
 with SHA-256 `233daaf6e83ae6a12a52055f568f9d7cf4671dabb78ff9560ab6da230ce00ee5`.
-The only change is [gtk-rs-core commit b5a4071](https://github.com/gtk-rs/gtk-rs-core/commit/b5a4071e439bef2b5eea76c3aa25e5ae84839e34)
+We backported [gtk-rs-core commit b5a4071](https://github.com/gtk-rs/gtk-rs-core/commit/b5a4071e439bef2b5eea76c3aa25e5ae84839e34)
 in `src/variant_iter.rs`. The output pointer passed to `g_variant_get_child`
 must be mutable. The original MIT license and copyright are included.
 
-To exercise the affected iterator on Linux with GLib development files
-installed, run the following in a temporary copy of `glib-0.18.5`.
+The local dependency on [glib-macros 0.18.5](https://static.crates.io/crates/glib-macros/glib-macros-0.18.5.crate)
+uses the archive with SHA-256 `0bb0228f477c0900c880fd78c8759b95c7636dbd7842707f49e132378aa2acdc`.
+Both crates retain their MIT licenses. The additional local changes are
+
+- Check pointers in object and value conversions and the generated boxed
+  conversions in `boxed_derive.rs`, including in release builds. Callers
+  still have to uphold the FFI ownership and lifetime contracts.
+- Truncate pointer slices using `pop` to restore the terminator before drop.
+- Omit the input value from the unknown log level panic.
+- Validate the string vector terminator through the C representation in
+  the conversion test. The terminator is outside the Rust slice.
+
+To exercise the changes on Linux with GLib development files installed,
+copy both directories side by side and run this in the `glib-0.18.5` copy.
 
 ```sh
-cargo test --release --lib test_variant_str_iter
+cargo test --release --lib
 ```
