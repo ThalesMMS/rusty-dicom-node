@@ -16,7 +16,7 @@ interface Props {
 }
 
 export default function ImportView({ onActivity }: Props) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [path, setPath] = useState("");
   const [recentPaths, setRecentPaths] = useState<string[]>([]);
   const [running, setRunning] = useState(false);
@@ -78,7 +78,7 @@ export default function ImportView({ onActivity }: Props) {
           accepted: result.accepted,
           scanned: result.scanned_files,
           duplicates: result.duplicates,
-          bytes: formatBytes(result.stored_bytes),
+          bytes: formatBytes(result.stored_bytes, locale),
         }),
         tone: result.failures.length > 0 || result.invalid_dicom > 0 || result.unreadable > 0 ? "warning" : "success",
       });
@@ -185,7 +185,7 @@ export default function ImportView({ onActivity }: Props) {
             <ReportStat label={t("desktop-import-scanned")} value={report.scanned_files} />
             <ReportStat label={t("desktop-import-accepted")} value={report.accepted} accent />
             <ReportStat label={t("desktop-import-duplicates")} value={report.duplicates} />
-            <ReportStat label={t("desktop-import-stored")} value={formatBytes(report.stored_bytes)} icon />
+            <ReportStat label={t("desktop-import-stored")} value={formatBytes(report.stored_bytes, locale)} icon />
           </div>
           <div className="grid cols-3" style={{ marginTop: 14 }}>
             <div className="card micro-card">
@@ -218,7 +218,7 @@ export default function ImportView({ onActivity }: Props) {
                 <dt>{t("desktop-import-failures")}</dt>
                 <dd>{report.failures.length}</dd>
                 <dt>{t("desktop-import-accepted-bytes")}</dt>
-                <dd>{formatBytes(report.stored_bytes)}</dd>
+                <dd>{formatBytes(report.stored_bytes, locale)}</dd>
               </dl>
             </div>
           </div>

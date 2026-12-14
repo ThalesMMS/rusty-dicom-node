@@ -1267,3 +1267,29 @@ summary-failures = إخفاقات:
 summary-logs = السجلات:
 summary-unserializable = <غير قابل للتسلسل>
 summary-log-lines = الأسطر { $start }-{ $end }
+cli-msg-storage-scp-error = انتهى storage-scp بخطأ: { $error }
+format-number = { $n }
+common-image = صورة
+common-not-applicable = (غير منطبق)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = قيمة AE المحلية البديلة
+tui-form-hint-modality = تلميح: اختياري؛ A-Z/0-9 (مثل CT وMR وUS)
+tui-form-hint-query-sop-uid = تلميح: اختياري؛ UID رقمي منقوط، مثل 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = تلميح: مطلوب لمستويي Series/Image؛ مثل 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = تلميح: مطلوب لمستوى Image؛ مثل 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = تلميح: أدخل التاريخين (YYYYMMDD) لتصفية نطاق، مثل 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = تلميح: UID رقمي منقوط (مثل 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = تلميح: مطلوب لمستوى السلسلة/الصورة (مثل 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = تلميح: مطلوب لمستوى الصورة (SOP Instance UID)
+tui-form-hint-retrieve-destination = تلميح: تجاوز AE الوجهة (الافتراضي: AE المحلي)
+tui-form-hint-import-path = تلميح: مثل /path/to/study-folder أو /path/to/images.zip
+tui-form-hint-send-uid = تلميح: UID مثل 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = تلميح: اسم عقدة مكوّنة (مثل pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = تعذر تفعيل الوضع الخام للطرفية
+tui-error-terminal-alt-screen = تعذر الدخول إلى الشاشة البديلة للطرفية

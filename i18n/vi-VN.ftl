@@ -1261,3 +1261,29 @@ summary-failures = Thất bại:
 summary-logs = Nhật ký:
 summary-unserializable = <không tuần tự hóa được>
 summary-log-lines = dòng { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp đã thoát với lỗi: { $error }
+format-number = { $n }
+common-image = Hình ảnh
+common-not-applicable = (không áp dụng)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = dự phòng AE cục bộ
+tui-form-hint-modality = Gợi ý: tùy chọn; A-Z/0-9 (ví dụ CT, MR, US)
+tui-form-hint-query-sop-uid = Gợi ý: tùy chọn; UID dạng số có dấu chấm, ví dụ 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Gợi ý: bắt buộc ở mức Series/Image; ví dụ 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Gợi ý: bắt buộc ở mức Image; ví dụ 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Gợi ý: nhập cả hai ngày (YYYYMMDD) để lọc một khoảng, ví dụ 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Gợi ý: UID dạng số có dấu chấm (ví dụ 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Gợi ý: bắt buộc ở mức chuỗi/hình ảnh (ví dụ 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Gợi ý: bắt buộc ở mức hình ảnh (SOP Instance UID)
+tui-form-hint-retrieve-destination = Gợi ý: ghi đè AE đích (mặc định: AE cục bộ)
+tui-form-hint-import-path = Gợi ý: ví dụ /path/to/study-folder hoặc /path/to/images.zip
+tui-form-hint-send-uid = Gợi ý: UID như 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Gợi ý: tên nút đã cấu hình (ví dụ pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = không thể bật chế độ raw của terminal
+tui-error-terminal-alt-screen = không thể vào màn hình thay thế của terminal

@@ -288,6 +288,46 @@ pub fn t_n(key: &str, name: &str, n: impl Into<i64>) -> String {
     t_with(key, &args)
 }
 
+/// Format an operator-visible integer using the active locale.
+pub fn format_number(n: u64) -> String {
+    let grouped = group_integer(n, &current_locale());
+    let mut args = HashMap::new();
+    args.insert("n".to_string(), FluentValue::from(grouped.clone()));
+    let formatted = t_with("format-number", &args);
+    if formatted == "format-number" {
+        grouped
+    } else {
+        formatted
+    }
+}
+
+fn group_integer(n: u64, locale: &LanguageIdentifier) -> String {
+    let digits = n.to_string();
+    let language = locale.to_string();
+    let language = language.split('-').next().unwrap_or("en");
+    let separator = match language {
+        "ar" => "٬",
+        "cs" | "fr" | "pl" | "ru" | "sv" | "uk" => "\u{202f}",
+        "de" | "es" | "id" | "it" | "pt" | "tr" | "vi" => ".",
+        _ => ",",
+    };
+
+    let mut groups = Vec::new();
+    let mut end = digits.len();
+    let first_group_len = 3;
+    let subsequent_group_len = if language == "hi" { 2 } else { 3 };
+    let mut group_len = first_group_len;
+    while end > group_len {
+        let start = end - group_len;
+        groups.push(&digits[start..end]);
+        end = start;
+        group_len = subsequent_group_len;
+    }
+    groups.push(&digits[..end]);
+    groups.reverse();
+    groups.join(separator)
+}
+
 fn padded2(n: u32) -> String {
     format!("{n:02}")
 }
@@ -534,6 +574,19 @@ mod tests {
             assert_eq!(t_n("count-studies", "n", 1), "1 исследование");
             assert_eq!(t_n("count-studies", "n", 2), "2 исследования");
             assert_eq!(t_n("count-studies", "n", 5), "5 исследований");
+        });
+    }
+
+    #[test]
+    fn fluent_numbers_follow_locale() {
+        with_locale("en-US", || {
+            assert_eq!(format_number(1_234_567), "1,234,567");
+        });
+        with_locale("pt-BR", || {
+            assert_eq!(format_number(1_234_567), "1.234.567");
+        });
+        with_locale("hi-IN", || {
+            assert_eq!(format_number(1_234_567), "12,34,567");
         });
     }
 

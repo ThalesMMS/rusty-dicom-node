@@ -208,7 +208,7 @@ impl TuiApp {
                     self.log(format!("> {command}"));
                     match self.execute_command(&command) {
                         Ok(()) => {}
-                        Err(error) => self.log(format!("error: {error:#}")),
+                        Err(error) => self.log(tr1("tui-log-error", "error", format!("{error:#}"))),
                     }
                 }
             }

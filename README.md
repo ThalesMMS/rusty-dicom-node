@@ -1,6 +1,6 @@
 # dicom-node-client
 
-[![CI](https://github.com/ThalesMMS/rusty-dicom-node/actions/workflows/ci.yml/badge.svg)](https://github.com/ThalesMMS/rusty-dicom-node/actions/workflows/ci.yml)
+[![CI](https://github.com/ThalesMMS/rusty-dicom-node-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/ThalesMMS/rusty-dicom-node-dev/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 A terminal-first DICOM node client built around `dicom-rs`.
@@ -37,8 +37,8 @@ Prerequisites:
 Build from source:
 
 ```bash
-git clone https://github.com/ThalesMMS/rusty-dicom-node.git
-cd rusty-dicom-node
+git clone https://github.com/ThalesMMS/rusty-dicom-node-dev.git
+cd rusty-dicom-node-dev
 cargo build --release
 ./target/release/dicom-node-client --help
 ```

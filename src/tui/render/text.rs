@@ -102,11 +102,11 @@ pub(in crate::tui) fn help_text(view: &TuiView) -> Text<'static> {
         Line::from(""),
         Line::from(tr("tui-help-common-commands")),
         Line::from(tr("tui-help-canonical-names")),
-        Line::from("  node add name=pacs ae=PACSAE host=10.0.0.10 port=104"),
-        Line::from("  import path=/data/inbox"),
-        Line::from("  query node=pacs patient_name=\"DOE^JOHN\" date_from=20240101"),
-        Line::from("  retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT"),
-        Line::from("  send-study node=archive study_uid=1.2.3.4.5"),
+        Line::from(format!("  {}", tr("tui-help-example-node"))),
+        Line::from(format!("  {}", tr("tui-help-example-import"))),
+        Line::from(format!("  {}", tr("tui-help-example-query"))),
+        Line::from(format!("  {}", tr("tui-help-example-retrieve"))),
+        Line::from(format!("  {}", tr("tui-help-example-send"))),
         Line::from(""),
         Line::from(tr("tui-help-current-config")),
         Line::from(tr1("tui-help-ae-title", "value", &view.status.local_ae_title)),
@@ -124,7 +124,7 @@ pub(in crate::tui) fn help_text(view: &TuiView) -> Text<'static> {
         Line::from(tr1(
             "tui-help-max-pdu",
             "value",
-            view.status.max_pdu_length.to_string(),
+            crate::i18n::format_number(u64::from(view.status.max_pdu_length)),
         )),
         Line::from(tr1(
             "tui-help-promiscuous",
@@ -341,7 +341,7 @@ pub(in crate::tui) fn config_pane_text(view: &TuiView) -> Text<'static> {
         Line::from(tr1(
             "tui-config-max-pdu",
             "value",
-            view.status.max_pdu_length.to_string(),
+            crate::i18n::format_number(u64::from(view.status.max_pdu_length)),
         )),
         Line::from(tr1(
             "tui-config-ts-pref",

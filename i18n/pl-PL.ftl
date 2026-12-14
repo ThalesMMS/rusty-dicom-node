@@ -1299,3 +1299,29 @@ summary-failures = Niepowodzenia:
 summary-logs = Dzienniki:
 summary-unserializable = <nieserializowalne>
 summary-log-lines = wiersze { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp zakończył się błędem: { $error }
+format-number = { $n }
+common-image = Obraz
+common-not-applicable = (nie dotyczy)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = zastępczy lokalny AE
+tui-form-hint-modality = Wskazówka: opcjonalne; A-Z/0-9 (np. CT, MR, US)
+tui-form-hint-query-sop-uid = Wskazówka: opcjonalny; numeryczny UID z kropkami, np. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Wskazówka: wymagany dla poziomów Series/Image; np. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Wskazówka: wymagany dla poziomu Image; np. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Wskazówka: podaj obie daty (YYYYMMDD), aby filtrować zakres, np. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Wskazówka: numeryczny UID z kropkami (np. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Wskazówka: wymagany na poziomie serii/obrazu (np. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Wskazówka: wymagany na poziomie obrazu (SOP Instance UID)
+tui-form-hint-retrieve-destination = Wskazówka: zastępuje docelowy AE (domyślnie: lokalny AE)
+tui-form-hint-import-path = Wskazówka: np. /path/to/study-folder lub /path/to/images.zip
+tui-form-hint-send-uid = Wskazówka: UID, np. 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Wskazówka: nazwa skonfigurowanego węzła (np. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = nie udało się włączyć trybu raw terminala
+tui-error-terminal-alt-screen = nie udało się wejść do alternatywnego ekranu terminala

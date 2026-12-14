@@ -192,7 +192,10 @@ pub(super) fn status_summary_lines(status: &TuiStatusSnapshot) -> Text<'static> 
             (tr("tui-status-mode"), receiver_mode.to_string()),
         ]),
         status_summary_line(vec![
-            (tr("tui-status-pdu"), status.max_pdu_length.to_string()),
+            (
+                tr("tui-status-pdu"),
+                crate::i18n::format_number(u64::from(status.max_pdu_length)),
+            ),
             (
                 tr("tui-status-strict"),
                 if status.strict_pdu {

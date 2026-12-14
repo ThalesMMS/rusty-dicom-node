@@ -96,6 +96,7 @@ cli-msg-starting-server =
     }: { $aes }
 cli-msg-starting-server-no-aes = Starting DICOM server with no configured local AEs
 cli-msg-starting-storage-scp = Starting storage SCP at { $addr } with AE title { $ae }
+cli-msg-storage-scp-error = storage-scp exited with error: { $error }
 cli-msg-updated-node = Updated node { $name } [{ $id }] => { $ae }@{ $host }:{ $port }
 cli-send-attempted = attempted={ $n }
 cli-send-failed-count = failed={ $n }
@@ -137,6 +138,7 @@ count-studies =
     }
 format-datetime = { $date } { $time }
 format-date = { $month }/{ $day }/{ $year }
+format-number = { $n }
 
 ## Common
 common-accession = Accession
@@ -157,6 +159,7 @@ common-error = Error
 common-filter = Filter
 common-host = Host
 common-import = Import
+common-image = Image
 common-instance = Instance
 common-language = Language
 common-loading = Loading
@@ -167,6 +170,7 @@ common-network = Network
 common-no = no
 common-none = none
 common-notes = Notes
+common-not-applicable = (n/a)
 common-optional = optional
 common-path = Path
 common-patient = Patient
@@ -392,6 +396,7 @@ tui-detail-query = Query Result Detail
 tui-detail-select-node = Select a remote node to inspect its metadata.
 tui-detail-series = Series Detail
 tui-detail-study = Study Detail
+tui-detail-uids = UIDs:
 tui-empty-command-placeholder = Type a command or use pane shortcuts.
 tui-empty-detail-instance = Select an instance to inspect it, or return to series with Esc.
 tui-empty-detail-node = Select a remote node to inspect its metadata.
@@ -522,10 +527,24 @@ tui-form-field-sop-uid = SOP Instance UID
 tui-form-field-study-desc = Study description
 tui-form-field-study-uid = Study Instance UID
 tui-form-field-uid = UID
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = local AE fallback
 tui-form-hint-bind = hint: usually 0.0.0.0 (all interfaces) or 127.0.0.1
 tui-form-hint-local-ae = hint: up to 16 characters (A-Z, 0-9, space), e.g. ARCHIVE_AE
 tui-form-hint-move-dest = hint: optional; overrides the C-MOVE destination AE title
 tui-form-hint-name = hint: a short label (e.g. PACS)
+tui-form-hint-modality = hint: optional; A-Z/0-9 (e.g., CT, MR, US)
+tui-form-hint-query-sop-uid = hint: optional; numeric dotted UID, e.g. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = hint: required for Series/Image levels; e.g. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = hint: required for Image level; e.g. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = hint: set both dates (YYYYMMDD) to filter a range, e.g. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = hint: dotted numeric UID (e.g., 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = hint: required for series/image level (e.g., 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = hint: required for image level (SOP Instance UID)
+tui-form-hint-retrieve-destination = hint: override destination AE (defaults to local AE)
+tui-form-hint-import-path = hint: e.g. /path/to/study-folder or /path/to/images.zip
+tui-form-hint-send-uid = hint: UID like 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = hint: a configured node name (e.g. pacs1)
 tui-form-import = Import Local Files
 tui-form-import-local = Import Local Files
 tui-form-import-local-files = Import Local Files
@@ -547,6 +566,11 @@ tui-help-c = c           Edit Storage SCP settings (when focus is on Config pane
 tui-help-canonical-names = Canonical names match CLI flags without '--', using underscores.
 tui-help-close = Close help with Esc, F1, or ?.
 tui-help-common-commands = Common commands
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
 tui-help-config = c           Edit Storage SCP settings (when focus is on Config pane)
 tui-help-config-path = Config path: { $value }
 tui-help-current-config = Current configuration
@@ -689,6 +713,8 @@ tui-task-status-queued = queued
 tui-task-status-running = running
 tui-task-succeeded = Succeeded
 tui-terminal-too-small = Terminal too small - please resize
+tui-error-terminal-raw-mode = failed to enable terminal raw mode
+tui-error-terminal-alt-screen = failed to enter alternate terminal screen
 
 ## Desktop
 desktop-action-activity = Activity

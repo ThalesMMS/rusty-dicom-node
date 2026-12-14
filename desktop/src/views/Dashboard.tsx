@@ -157,7 +157,7 @@ export default function Dashboard({ status, onNavigate }: Props) {
               <Counter label={t("desktop-dashboard-counter-c-move-requests")} value={metrics.c_move_requests_total} />
               <Counter
                 label={t("desktop-dashboard-counter-bytes-ingested")}
-                value={formatBytes(metrics.archive_ingest_bytes_total)}
+                value={formatBytes(metrics.archive_ingest_bytes_total, locale)}
               />
               <Counter
                 label={t("desktop-dashboard-counter-assoc-accepted")}

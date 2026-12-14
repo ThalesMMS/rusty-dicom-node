@@ -1261,3 +1261,29 @@ summary-failures = Kegagalan:
 summary-logs = Log:
 summary-unserializable = <tidak dapat diserialkan>
 summary-log-lines = baris { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp berakhir dengan kesalahan: { $error }
+format-number = { $n }
+common-image = Gambar
+common-not-applicable = (tidak berlaku)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = fallback AE lokal
+tui-form-hint-modality = Petunjuk: opsional; A-Z/0-9 (mis. CT, MR, US)
+tui-form-hint-query-sop-uid = Petunjuk: opsional; UID numerik bertitik, mis. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Petunjuk: wajib untuk level Series/Image; mis. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Petunjuk: wajib untuk level Image; mis. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Petunjuk: isi kedua tanggal (YYYYMMDD) untuk memfilter rentang, mis. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Petunjuk: UID numerik bertitik (mis. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Petunjuk: wajib untuk level seri/gambar (mis. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Petunjuk: wajib untuk level gambar (SOP Instance UID)
+tui-form-hint-retrieve-destination = Petunjuk: ganti AE tujuan (default: AE lokal)
+tui-form-hint-import-path = Petunjuk: mis. /path/to/study-folder atau /path/to/images.zip
+tui-form-hint-send-uid = Petunjuk: UID seperti 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Petunjuk: nama node yang dikonfigurasi (mis. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = gagal mengaktifkan mode raw terminal
+tui-error-terminal-alt-screen = gagal masuk ke layar alternatif terminal

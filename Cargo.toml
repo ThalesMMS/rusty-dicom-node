@@ -6,8 +6,8 @@ rust-version = "1.88"
 authors = ["Thales Matheus <133025183+ThalesMMS@users.noreply.github.com>"]
 description = "Terminal-first DICOM node client built with dicom-rs"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/ThalesMMS/rusty-dicom-node"
-homepage = "https://github.com/ThalesMMS/rusty-dicom-node"
+repository = "https://github.com/ThalesMMS/rusty-dicom-node-dev"
+homepage = "https://github.com/ThalesMMS/rusty-dicom-node-dev"
 readme = "README.md"
 keywords = ["dicom", "medical-imaging", "pacs", "networking", "tui"]
 categories = ["command-line-utilities", "network-programming"]
@@ -36,7 +36,7 @@ unicode-segmentation = "1"
 unicode-width = "0.2"
 uuid = { version = "1", features = ["v4", "serde"] }
 walkdir = "2"
-zip = "9"
+zip = "2"
 ipnet = "2"
 signal-hook = "0.3"
 

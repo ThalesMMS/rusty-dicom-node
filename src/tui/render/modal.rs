@@ -509,16 +509,16 @@ pub(in crate::tui) fn render_query_form_text(form: &QueryFormState) -> Text<'sta
         if !value.is_empty() {
             if let Err(err) = validate_query_uid(value) {
                 lines.push(Line::from(Span::styled(
-                    format!("  ! SOP Instance UID is invalid: {err}"),
+                    format!(
+                        "  ! {}",
+                        tr1("tui-form-submit-instance-uid-invalid", "err", err)
+                    ),
                     Style::default().fg(Color::Red),
                 )));
             }
         }
     } else if form.active == QueryField::SopInstanceUid && form.sop_instance_uid.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: optional; numeric dotted UID, e.g. 1.2.840.10008.5.1.4.1.1.2",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-query-sop-uid"));
     }
 
     // Date from/to
@@ -553,10 +553,7 @@ pub(in crate::tui) fn render_query_form_text(form: &QueryFormState) -> Text<'sta
             }
         }
     } else if form.active == QueryField::Modality && form.modality.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: optional; A-Z/0-9 (e.g., CT, MR, US)",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-modality"));
     }
 
     // Study description
@@ -631,25 +628,20 @@ fn push_query_uid_help(
         );
 
         if required && value.is_empty() {
-            lines.push(Line::from(Span::styled(
-                match which {
-                    QueryUidField::Study => "  ! study UID is required for this query level",
-                    QueryUidField::Series => "  ! series UID is required for image-level queries",
-                },
-                Style::default().fg(Color::Red),
-            )));
+            let key = match (form.level, which) {
+                (QueryLevel::Series, QueryUidField::Study) => "tui-form-submit-study-uid-series-query",
+                (QueryLevel::Image, QueryUidField::Study) => "tui-form-submit-study-uid-image-query",
+                (QueryLevel::Image, QueryUidField::Series) => "tui-form-submit-series-uid-image-query",
+                _ => "tui-form-submit-uid-required",
+            };
+            lines.push(form_err_line(key));
         } else if !value.is_empty() {
             if let Err(err) = validate_query_uid(value) {
-                lines.push(Line::from(Span::styled(
-                    format!(
-                        "  ! {} UID is invalid: {err}",
-                        match which {
-                            QueryUidField::Study => "study",
-                            QueryUidField::Series => "series",
-                        }
-                    ),
-                    Style::default().fg(Color::Red),
-                )));
+                let key = match which {
+                    QueryUidField::Study => "tui-form-submit-study-uid-invalid",
+                    QueryUidField::Series => "tui-form-submit-series-uid-invalid",
+                };
+                lines.push(form_err_text(format!("  ! {}", tr1(key, "err", err))));
             }
         }
     } else if form.active == field {
@@ -658,18 +650,14 @@ fn push_query_uid_help(
             QueryUidField::Series => form.series_uid.trim(),
         };
         if value.is_empty() {
-            lines.push(Line::from(Span::styled(
-                match (form.level, which) {
-                    (QueryLevel::Series | QueryLevel::Image, QueryUidField::Study) => {
-                        "  hint: required for Series/Image levels; e.g. 1.2.840.113619.2.55.3.604688433.123"
-                    }
-                    (QueryLevel::Image, QueryUidField::Series) => {
-                        "  hint: required for Image level; e.g. 1.2.840.113619.2.55.3.604688433.456"
-                    }
-                    _ => "  hint: optional; numeric dotted UID, e.g. 1.2.840.10008.5.1.4.1.1.2",
-                },
-                Style::default().fg(Color::DarkGray),
-            )));
+            let key = match (form.level, which) {
+                (QueryLevel::Series | QueryLevel::Image, QueryUidField::Study) => {
+                    "tui-form-hint-query-study-uid"
+                }
+                (QueryLevel::Image, QueryUidField::Series) => "tui-form-hint-query-series-uid",
+                _ => "tui-form-hint-query-sop-uid",
+            };
+            lines.push(form_hint_line(key));
         }
     }
 }
@@ -686,39 +674,30 @@ fn push_query_date_help(lines: &mut Vec<Line<'static>>, form: &QueryFormState) {
         let to_opt = if to.is_empty() { None } else { Some(to) };
 
         if from_opt.is_some() ^ to_opt.is_some() {
-            lines.push(Line::from(Span::styled(
-                "  ! both date from and date to must be set, or neither",
-                Style::default().fg(Color::Red),
-            )));
+            lines.push(form_err_line("tui-form-submit-dates-both"));
             return;
         }
 
         if let (Some(from_val), Some(to_val)) = (from_opt, to_opt) {
             if let Err(err) = validate_query_dicom_date(from_val) {
-                lines.push(Line::from(Span::styled(
-                    format!("  ! date from is invalid: {err}"),
-                    Style::default().fg(Color::Red),
+                lines.push(form_err_text(format!(
+                    "  ! {}",
+                    tr1("tui-form-submit-date-from-invalid", "err", err)
                 )));
             } else if let Err(err) = validate_query_dicom_date(to_val) {
-                lines.push(Line::from(Span::styled(
-                    format!("  ! date to is invalid: {err}"),
-                    Style::default().fg(Color::Red),
+                lines.push(form_err_text(format!(
+                    "  ! {}",
+                    tr1("tui-form-submit-date-to-invalid", "err", err)
                 )));
             } else if from_val > to_val {
-                lines.push(Line::from(Span::styled(
-                    "  ! date from must be on or before date to",
-                    Style::default().fg(Color::Red),
-                )));
+                lines.push(form_err_line("tui-form-submit-date-order"));
             }
         }
     } else if matches!(form.active, QueryField::DateFrom | QueryField::DateTo)
         && from.is_empty()
         && to.is_empty()
     {
-        lines.push(Line::from(Span::styled(
-            "  hint: set both dates (YYYYMMDD) to filter a range, e.g. 20240101 .. 20241231",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-query-date-range"));
     }
 }
 
@@ -785,21 +764,15 @@ pub(in crate::tui) fn render_retrieve_form_text(form: &RetrieveFormState) -> Tex
     if form.touched.contains(&RetrieveField::StudyUid) {
         let value = form.study_uid.trim();
         if value.is_empty() {
-            lines.push(Line::from(Span::styled(
-                "  ! study UID is required",
-                Style::default().fg(Color::Red),
-            )));
+            lines.push(form_err_line("tui-form-submit-study-uid-required"));
         } else if let Err(err) = crate::tui::forms::validate_uid(value) {
-            lines.push(Line::from(Span::styled(
-                format!("  ! study UID is invalid: {err}"),
-                Style::default().fg(Color::Red),
+            lines.push(form_err_text(format!(
+                "  ! {}",
+                tr1("tui-form-submit-study-uid-invalid", "err", err)
             )));
         }
     } else if form.active == RetrieveField::StudyUid && form.study_uid.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: dotted numeric UID (e.g., 1.2.840.113619.2.55.3.604688)",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-retrieve-study-uid"));
     }
 
     // Series UID
@@ -811,7 +784,7 @@ pub(in crate::tui) fn render_retrieve_form_text(form: &RetrieveFormState) -> Tex
             match form.level {
                 QueryLevel::Image | QueryLevel::Series => tr("common-required"),
                 QueryLevel::Study => tr("common-optional"),
-                QueryLevel::Patient => "(n/a)".to_string(),
+                QueryLevel::Patient => tr("common-not-applicable"),
             },
         ),
     ));
@@ -820,41 +793,32 @@ pub(in crate::tui) fn render_retrieve_form_text(form: &RetrieveFormState) -> Tex
         match form.level {
             QueryLevel::Series | QueryLevel::Image => {
                 if value.is_empty() {
-                    lines.push(Line::from(Span::styled(
-                        match form.level {
-                            QueryLevel::Series => {
-                                "  ! series UID is required for series-level retrieve"
-                            }
-                            QueryLevel::Image => {
-                                "  ! series UID is required for image-level retrieve"
-                            }
-                            _ => "  ! series UID is required",
-                        },
-                        Style::default().fg(Color::Red),
-                    )));
+                    let key = match form.level {
+                        QueryLevel::Series => "tui-form-submit-series-uid-series-retrieve",
+                        QueryLevel::Image => "tui-form-submit-series-uid-image-retrieve",
+                        _ => "tui-form-submit-uid-required",
+                    };
+                    lines.push(form_err_line(key));
                 } else if let Err(err) = crate::tui::forms::validate_uid(value) {
-                    lines.push(Line::from(Span::styled(
-                        format!("  ! series UID is invalid: {err}"),
-                        Style::default().fg(Color::Red),
+                    lines.push(form_err_text(format!(
+                        "  ! {}",
+                        tr1("tui-form-submit-series-uid-invalid", "err", err)
                     )));
                 }
             }
             QueryLevel::Study | QueryLevel::Patient => {
                 if !value.is_empty() {
                     if let Err(err) = crate::tui::forms::validate_uid(value) {
-                        lines.push(Line::from(Span::styled(
-                            format!("  ! series UID is invalid: {err}"),
-                            Style::default().fg(Color::Red),
+                        lines.push(form_err_text(format!(
+                            "  ! {}",
+                            tr1("tui-form-submit-series-uid-invalid", "err", err)
                         )));
                     }
                 }
             }
         }
     } else if form.active == RetrieveField::SeriesUid && form.series_uid.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: required for series/image level (e.g., 1.2.3.4.5)",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-retrieve-series-uid"));
     }
 
     // Instance UID
@@ -864,8 +828,8 @@ pub(in crate::tui) fn render_retrieve_form_text(form: &RetrieveFormState) -> Tex
         display_text_field(
             &form.instance_uid,
             match form.level {
-                QueryLevel::Image => tr("common.required"),
-                _ => tr("common.optional"),
+                QueryLevel::Image => tr("common-required"),
+                _ => tr("common-optional"),
             },
         ),
     ));
@@ -873,53 +837,44 @@ pub(in crate::tui) fn render_retrieve_form_text(form: &RetrieveFormState) -> Tex
         let value = form.instance_uid.trim();
         if matches!(form.level, QueryLevel::Image) {
             if value.is_empty() {
-                lines.push(Line::from(Span::styled(
-                    "  ! instance UID is required for image-level retrieve",
-                    Style::default().fg(Color::Red),
-                )));
+                lines.push(form_err_line("tui-form-submit-instance-uid-image-retrieve"));
             } else if let Err(err) = crate::tui::forms::validate_uid(value) {
-                lines.push(Line::from(Span::styled(
-                    format!("  ! instance UID is invalid: {err}"),
-                    Style::default().fg(Color::Red),
+                lines.push(form_err_text(format!(
+                    "  ! {}",
+                    tr1("tui-form-submit-instance-uid-invalid", "err", err)
                 )));
             }
         } else if !value.is_empty() {
             if let Err(err) = crate::tui::forms::validate_uid(value) {
-                lines.push(Line::from(Span::styled(
-                    format!("  ! instance UID is invalid: {err}"),
-                    Style::default().fg(Color::Red),
+                lines.push(form_err_text(format!(
+                    "  ! {}",
+                    tr1("tui-form-submit-instance-uid-invalid", "err", err)
                 )));
             }
         }
     } else if form.active == RetrieveField::InstanceUid && form.instance_uid.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: required for image level (SOP Instance UID)",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-retrieve-instance-uid"));
     }
 
     // Move destination
     lines.push(form_field_line(
         form.active == RetrieveField::Destination,
         tr("tui-form-field-move-dest"),
-        display_text_field(&form.destination, "local AE fallback"),
+        display_text_field(&form.destination, tr("tui-form-placeholder-local-ae")),
     ));
     if form.touched.contains(&RetrieveField::Destination) {
         let value = form.destination.trim();
         if !value.is_empty() {
             let ae = value.to_ascii_uppercase();
             if let Err(err) = crate::models::validate_ae_title(&ae) {
-                lines.push(Line::from(Span::styled(
-                    format!("  ! move destination AE title is invalid: {err}"),
-                    Style::default().fg(Color::Red),
+                lines.push(form_err_text(format!(
+                    "  ! {}",
+                    tr1("tui-form-submit-move-dest-invalid", "err", err)
                 )));
             }
         }
     } else if form.active == RetrieveField::Destination && form.destination.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: override destination AE (defaults to local AE)",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-retrieve-destination"));
     }
 
     lines.push(Line::from(""));
@@ -947,7 +902,7 @@ pub(in crate::tui) fn render_import_form_text(form: &ImportFormState) -> Text<'s
         form_field_line(
             form.active == ImportField::Path,
             tr("tui-form-field-path"),
-            display_text_field(&form.path, "folder|file|zip"),
+            display_text_field(&form.path, tr("tui-form-placeholder-import-path")),
         ),
     ];
 
@@ -963,10 +918,7 @@ pub(in crate::tui) fn render_import_form_text(form: &ImportFormState) -> Text<'s
             }
         }
     } else if form.active == ImportField::Path && form.path.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: e.g. /path/to/study-folder or /path/to/images.zip",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-import-path"));
     }
 
     lines.push(Line::from(""));
@@ -1018,10 +970,7 @@ pub(in crate::tui) fn render_send_form_text(form: &SendFormState) -> Text<'stati
     if form.touched.contains(&SendField::Uid) {
         let uid = form.uid.trim();
         if uid.is_empty() {
-            lines.push(Line::from(Span::styled(
-                "  ! UID is required",
-                Style::default().fg(Color::Red),
-            )));
+            lines.push(form_err_line("tui-form-submit-uid-required"));
         } else if let Err(err) = crate::tui::forms::validate_uid(uid) {
             lines.push(Line::from(Span::styled(
                 format!("  ! {err}"),
@@ -1029,24 +978,15 @@ pub(in crate::tui) fn render_send_form_text(form: &SendFormState) -> Text<'stati
             )));
         }
     } else if form.active == SendField::Uid && form.uid.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: UID like 1.2.840.113619.2.55.3.604688433.1234.1597349123.467",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-send-uid"));
     }
 
     if form.touched.contains(&SendField::DestinationNode) {
         if form.destination_node.trim().is_empty() {
-            lines.push(Line::from(Span::styled(
-                "  ! destination node is required",
-                Style::default().fg(Color::Red),
-            )));
+            lines.push(form_err_line("tui-form-submit-dest-required"));
         }
     } else if form.active == SendField::DestinationNode && form.destination_node.trim().is_empty() {
-        lines.push(Line::from(Span::styled(
-            "  hint: a configured node name (e.g. pacs1)",
-            Style::default().fg(Color::DarkGray),
-        )));
+        lines.push(form_hint_line("tui-form-hint-send-destination"));
     }
 
     lines.push(Line::from(""));

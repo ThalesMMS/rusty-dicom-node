@@ -1,5 +1,4 @@
 import { FluentBundle, FluentResource, type FluentVariable } from "@fluent/bundle";
-import fallbackEn from "./fallback-en.ftl?raw";
 import { catalogs as repoCatalogs } from "virtual:i18n-catalogs";
 
 export const STORAGE_KEY = "dicom-node.locale";
@@ -66,7 +65,6 @@ function addSource(bundle: FluentBundle, source: string) {
 
 export function bundleFor(locale: string): FluentBundle {
   const bundle = new FluentBundle(locale, { useIsolating: false });
-  addSource(bundle, fallbackEn);
   const overlay =
     repoCatalogs[locale] ??
     Object.entries(repoCatalogs).find(([key]) => localeFromFilename(key) === locale)?.[1];

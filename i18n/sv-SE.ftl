@@ -1263,3 +1263,29 @@ summary-failures = Fel:
 summary-logs = Loggar:
 summary-unserializable = <ej serialiserbar>
 summary-log-lines = rader { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp avslutades med fel: { $error }
+format-number = { $n }
+common-image = Bild
+common-not-applicable = (ej tillämpligt)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = lokal AE-standard
+tui-form-hint-modality = Tips: valfritt; A-Z/0-9 (t.ex. CT, MR, US)
+tui-form-hint-query-sop-uid = Tips: valfritt; numeriskt UID med punkter, t.ex. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Tips: krävs för nivåerna Series/Image, t.ex. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Tips: krävs för nivån Image, t.ex. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Tips: ange båda datumen (YYYYMMDD) för att filtrera ett intervall, t.ex. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Tips: numeriskt UID med punkter (t.ex. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Tips: krävs för serie-/bildnivå (t.ex. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Tips: krävs för bildnivå (SOP Instance UID)
+tui-form-hint-retrieve-destination = Tips: åsidosätt destinations-AE (standard: lokalt AE)
+tui-form-hint-import-path = Tips: t.ex. /path/to/study-folder eller /path/to/images.zip
+tui-form-hint-send-uid = Tips: UID som 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Tips: namnet på en konfigurerad nod (t.ex. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = det gick inte att aktivera terminalens raw-läge
+tui-error-terminal-alt-screen = det gick inte att öppna terminalens alternativa skärm

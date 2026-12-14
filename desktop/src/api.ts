@@ -90,7 +90,7 @@ export const onImportProgress = (
 ): Promise<UnlistenFn> =>
   listen<ImportProgress>("import-progress", (event) => handler(event.payload));
 
-export const formatBytes = (bytes: number): string => {
+export const formatBytes = (bytes: number, locale?: string): string => {
   if (!Number.isFinite(bytes) || bytes < 0) return "—";
   const units = ["B", "KB", "MB", "GB", "TB"];
   let value = bytes;
@@ -99,7 +99,16 @@ export const formatBytes = (bytes: number): string => {
     value /= 1024;
     unit += 1;
   }
-  return `${value >= 100 || unit === 0 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
+  const tag =
+    locale ??
+    (typeof document !== "undefined" ? document.documentElement.lang : undefined) ??
+    "en-US";
+  const digits = value >= 100 || unit === 0 ? 0 : 1;
+  const formatted = new Intl.NumberFormat(tag, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(value);
+  return `${formatted} ${units[unit]}`;
 };
 
 export const formatDicomDate = (

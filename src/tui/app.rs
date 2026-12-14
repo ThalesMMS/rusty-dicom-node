@@ -249,7 +249,7 @@ impl TuiApp {
 
         lines.push(Line::from(""));
         lines.push(Line::from(Span::styled(
-            "Logs:",
+            tr("tui-logs-label"),
             Style::default().add_modifier(Modifier::BOLD),
         )));
 

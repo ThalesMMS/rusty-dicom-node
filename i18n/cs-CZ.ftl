@@ -1299,3 +1299,29 @@ summary-failures = Selhání:
 summary-logs = Protokoly:
 summary-unserializable = <nelze serializovat>
 summary-log-lines = řádky { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp skončil s chybou: { $error }
+format-number = { $n }
+common-image = Obraz
+common-not-applicable = (nelze použít)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = záložní lokální AE
+tui-form-hint-modality = Nápověda: volitelné; A-Z/0-9 (např. CT, MR, US)
+tui-form-hint-query-sop-uid = Nápověda: volitelné; číselné UID s tečkami, např. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Nápověda: povinné pro úrovně Series/Image; např. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Nápověda: povinné pro úroveň Image; např. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Nápověda: pro filtrování rozsahu zadejte obě data (YYYYMMDD), např. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Nápověda: číselné UID s tečkami (např. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Nápověda: povinné pro úroveň série/obrazu (např. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Nápověda: povinné pro úroveň obrazu (SOP Instance UID)
+tui-form-hint-retrieve-destination = Nápověda: přepíše cílové AE (výchozí: lokální AE)
+tui-form-hint-import-path = Nápověda: např. /path/to/study-folder nebo /path/to/images.zip
+tui-form-hint-send-uid = Nápověda: UID jako 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Nápověda: název nakonfigurovaného uzlu (např. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = nepodařilo se aktivovat raw režim terminálu
+tui-error-terminal-alt-screen = nepodařilo se vstoupit na alternativní obrazovku terminálu

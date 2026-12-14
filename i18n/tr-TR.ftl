@@ -1267,3 +1267,29 @@ summary-failures = Hatalar:
 summary-logs = Günlükler:
 summary-unserializable = <serileştirilemez>
 summary-log-lines = satırlar { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp hatayla sonlandı: { $error }
+format-number = { $n }
+common-image = Görüntü
+common-not-applicable = (uygulanamaz)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = yerel AE geri dönüşü
+tui-form-hint-modality = İpucu: isteğe bağlı; A-Z/0-9 (ör. CT, MR, US)
+tui-form-hint-query-sop-uid = İpucu: isteğe bağlı; noktalı sayısal UID, ör. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = İpucu: Series/Image düzeyleri için gereklidir; ör. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = İpucu: Image düzeyi için gereklidir; ör. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = İpucu: aralık filtresi için iki tarihi de (YYYYMMDD) girin, ör. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = İpucu: noktalı sayısal UID (ör. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = İpucu: seri/görüntü düzeyi için gereklidir (ör. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = İpucu: görüntü düzeyi için gereklidir (SOP Instance UID)
+tui-form-hint-retrieve-destination = İpucu: hedef AE’yi geçersiz kılar (varsayılan: yerel AE)
+tui-form-hint-import-path = İpucu: ör. /path/to/study-folder veya /path/to/images.zip
+tui-form-hint-send-uid = İpucu: 1.2.840.113619.2.55.3.604688433.1234.1597349123.467 gibi bir UID
+tui-form-hint-send-destination = İpucu: yapılandırılmış bir düğüm adı (ör. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = terminal raw modu etkinleştirilemedi
+tui-error-terminal-alt-screen = alternatif terminal ekranına girilemedi

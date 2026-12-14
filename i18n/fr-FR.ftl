@@ -1269,3 +1269,29 @@ summary-failures = Échecs :
 summary-logs = Journaux :
 summary-unserializable = <non sérialisable>
 summary-log-lines = lignes { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp s’est terminé avec une erreur : { $error }
+format-number = { $n }
+common-image = Image
+common-not-applicable = (s/o)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = AE local par défaut
+tui-form-hint-modality = indice : facultatif ; A-Z/0-9 (ex. CT, MR, US)
+tui-form-hint-query-sop-uid = indice : facultatif ; UID numérique séparé par des points, ex. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = indice : obligatoire pour les niveaux Series/Image ; ex. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = indice : obligatoire pour le niveau Image ; ex. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = indice : renseignez les deux dates (YYYYMMDD) pour filtrer une période, ex. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = indice : UID numérique séparé par des points (ex. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = indice : obligatoire au niveau série/image (ex. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = indice : obligatoire au niveau image (SOP Instance UID)
+tui-form-hint-retrieve-destination = indice : remplace l’AE de destination (par défaut : AE local)
+tui-form-hint-import-path = indice : ex. /path/to/study-folder ou /path/to/images.zip
+tui-form-hint-send-uid = indice : UID tel que 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = indice : nom d’un nœud configuré (ex. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = échec de l’activation du mode raw du terminal
+tui-error-terminal-alt-screen = échec de l’entrée dans l’écran alternatif du terminal

@@ -12,7 +12,7 @@ interface Props {
 }
 
 export default function Server({ status, onStatusChange, onNavigate, onActivity }: Props) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [metrics, setMetrics] = useState<ServerMetrics | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -199,7 +199,7 @@ export default function Server({ status, onStatusChange, onNavigate, onActivity 
             <Counter label={t("desktop-server-counter-get")} value={metrics.c_get_requests_total} />
             <Counter
               label={t("desktop-server-counter-bytes")}
-              value={formatBytes(metrics.archive_ingest_bytes_total)}
+              value={formatBytes(metrics.archive_ingest_bytes_total, locale)}
             />
           </div>
         ) : (

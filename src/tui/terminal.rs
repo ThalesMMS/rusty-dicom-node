@@ -16,12 +16,12 @@ pub(super) struct TerminalGuard {
 
 impl TerminalGuard {
     pub(super) fn new() -> anyhow::Result<Self> {
-        enable_raw_mode().context("failed to enable terminal raw mode")?;
+        enable_raw_mode().context(crate::i18n::t("tui-error-terminal-raw-mode"))?;
 
         let mut stdout = io::stdout();
         if let Err(error) = execute!(stdout, EnterAlternateScreen) {
             let _ = disable_raw_mode();
-            return Err(error).context("failed to enter alternate terminal screen");
+            return Err(error).context(crate::i18n::t("tui-error-terminal-alt-screen"));
         }
         let _ = execute!(stdout, EnableBracketedPaste);
 

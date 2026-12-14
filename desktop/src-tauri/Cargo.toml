@@ -5,7 +5,7 @@ edition = "2021"
 rust-version = "1.88"
 description = "Desktop UI for dicom-node-client"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/ThalesMMS/rusty-dicom-node"
+repository = "https://github.com/ThalesMMS/rusty-dicom-node-dev"
 
 [lib]
 name = "dicom_node_desktop_lib"

@@ -1289,3 +1289,29 @@ summary-failures = Falhas:
 summary-logs = Registros:
 summary-unserializable = <não serializável>
 summary-log-lines = linhas { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp terminou com erro: { $error }
+format-number = { $n }
+common-image = Imagem
+common-not-applicable = (não aplicável)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = fallback de AE local
+tui-form-hint-modality = dica: opcional; A-Z/0-9 (ex.: CT, MR, US)
+tui-form-hint-query-sop-uid = dica: opcional; UID numérico pontuado, ex.: 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = dica: obrigatório nos níveis Series/Image; ex.: 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = dica: obrigatório no nível Image; ex.: 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = dica: defina ambas as datas (YYYYMMDD) para filtrar um intervalo, ex.: 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = dica: UID numérico pontuado (ex.: 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = dica: obrigatório nos níveis série/imagem (ex.: 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = dica: obrigatório no nível imagem (SOP Instance UID)
+tui-form-hint-retrieve-destination = dica: substitui o AE de destino (padrão: AE local)
+tui-form-hint-import-path = dica: ex.: /path/to/study-folder ou /path/to/images.zip
+tui-form-hint-send-uid = dica: UID como 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = dica: nome de um nó configurado (ex.: pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = falha ao ativar o modo raw do terminal
+tui-error-terminal-alt-screen = falha ao entrar na tela alternativa do terminal

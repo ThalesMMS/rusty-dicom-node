@@ -1022,7 +1022,10 @@ fn main() -> anyhow::Result<()> {
                 summary
                     .failures
                     .push(dicom_node_client::summary::FailureDetail {
-                        message: format!("storage-scp exited with error: {err:#}"),
+                        message: t_owned(
+                            "cli-msg-storage-scp-error",
+                            &[("error", format!("{err:#}"))],
+                        ),
                         code: Some("storage_scp_error".to_string()),
                     });
             }
@@ -1042,6 +1045,7 @@ fn main() -> anyhow::Result<()> {
     Ok(())
 }
 
+#[cfg(unix)]
 fn install_sigint_cancel_handler(
     cancel_flag: Arc<std::sync::atomic::AtomicBool>,
 ) -> anyhow::Result<()> {
@@ -1056,6 +1060,13 @@ fn install_sigint_cancel_handler(
         }
     });
 
+    Ok(())
+}
+
+#[cfg(not(unix))]
+fn install_sigint_cancel_handler(
+    _cancel_flag: Arc<std::sync::atomic::AtomicBool>,
+) -> anyhow::Result<()> {
     Ok(())
 }
 

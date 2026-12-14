@@ -1267,3 +1267,29 @@ summary-failures = विफलताएँ:
 summary-logs = लॉग:
 summary-unserializable = <क्रमबद्ध नहीं>
 summary-log-lines = पंक्तियाँ { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp त्रुटि के साथ बंद हुआ: { $error }
+format-number = { $n }
+common-image = छवि
+common-not-applicable = (लागू नहीं)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = स्थानीय AE फ़ॉलबैक
+tui-form-hint-modality = संकेत: वैकल्पिक; A-Z/0-9 (जैसे CT, MR, US)
+tui-form-hint-query-sop-uid = संकेत: वैकल्पिक; बिंदुओं वाला संख्यात्मक UID, जैसे 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = संकेत: Series/Image स्तरों के लिए आवश्यक; जैसे 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = संकेत: Image स्तर के लिए आवश्यक; जैसे 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = संकेत: रेंज फ़िल्टर करने के लिए दोनों तिथियाँ (YYYYMMDD) भरें, जैसे 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = संकेत: बिंदुओं वाला संख्यात्मक UID (जैसे 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = संकेत: सीरीज़/इमेज स्तर के लिए आवश्यक (जैसे 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = संकेत: इमेज स्तर के लिए आवश्यक (SOP Instance UID)
+tui-form-hint-retrieve-destination = संकेत: गंतव्य AE बदलें (डिफ़ॉल्ट: स्थानीय AE)
+tui-form-hint-import-path = संकेत: जैसे /path/to/study-folder या /path/to/images.zip
+tui-form-hint-send-uid = संकेत: 1.2.840.113619.2.55.3.604688433.1234.1597349123.467 जैसा UID
+tui-form-hint-send-destination = संकेत: कॉन्फ़िगर किए गए नोड का नाम (जैसे pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = टर्मिनल का raw मोड सक्रिय नहीं कर सके
+tui-error-terminal-alt-screen = टर्मिनल की वैकल्पिक स्क्रीन में प्रवेश नहीं कर सके

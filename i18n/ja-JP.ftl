@@ -1273,3 +1273,29 @@ summary-failures = 失敗:
 summary-logs = ログ:
 summary-unserializable = <シリアライズ不可>
 summary-log-lines = 行 { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp がエラーで終了しました: { $error }
+format-number = { $n }
+common-image = 画像
+common-not-applicable = (該当なし)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = ローカル AE のフォールバック
+tui-form-hint-modality = ヒント: 任意。A-Z/0-9（例: CT、MR、US）
+tui-form-hint-query-sop-uid = ヒント: 任意。数字とドットで構成された UID（例: 1.2.840.10008.5.1.4.1.1.2）
+tui-form-hint-query-study-uid = ヒント: Series/Image レベルでは必須。例: 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = ヒント: Image レベルでは必須。例: 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = ヒント: 範囲を絞り込むには両方の日付（YYYYMMDD）を設定。例: 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = ヒント: 数字とドットで構成された UID（例: 1.2.840.113619.2.55.3.604688）
+tui-form-hint-retrieve-series-uid = ヒント: Series/Image レベルでは必須（例: 1.2.3.4.5）
+tui-form-hint-retrieve-instance-uid = ヒント: Image レベルでは必須（SOP Instance UID）
+tui-form-hint-retrieve-destination = ヒント: 宛先 AE を上書き（既定値: ローカル AE）
+tui-form-hint-import-path = ヒント: 例: /path/to/study-folder または /path/to/images.zip
+tui-form-hint-send-uid = ヒント: 例: 1.2.840.113619.2.55.3.604688433.1234.1597349123.467 のような UID
+tui-form-hint-send-destination = ヒント: 設定済みノード名（例: pacs1）
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = 端末の raw モードを有効にできませんでした
+tui-error-terminal-alt-screen = 端末の代替画面に入れませんでした

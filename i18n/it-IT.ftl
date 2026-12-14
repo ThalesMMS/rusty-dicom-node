@@ -1267,3 +1267,29 @@ summary-failures = Errori:
 summary-logs = Log:
 summary-unserializable = <non serializzabile>
 summary-log-lines = righe { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp terminato con errore: { $error }
+format-number = { $n }
+common-image = Immagine
+common-not-applicable = (n/a)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = fallback AE locale
+tui-form-hint-modality = Suggerimento: facoltativo; A-Z/0-9 (es. CT, MR, US)
+tui-form-hint-query-sop-uid = Suggerimento: facoltativo; UID numerico puntato, es. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Suggerimento: obbligatorio per i livelli Series/Image; es. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Suggerimento: obbligatorio per il livello Image; es. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Suggerimento: imposta entrambe le date (YYYYMMDD) per filtrare un intervallo, es. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Suggerimento: UID numerico puntato (es. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Suggerimento: obbligatorio per il livello serie/immagine (es. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Suggerimento: obbligatorio per il livello immagine (SOP Instance UID)
+tui-form-hint-retrieve-destination = Suggerimento: sostituisce l’AE di destinazione (predefinito: AE locale)
+tui-form-hint-import-path = Suggerimento: es. /path/to/study-folder o /path/to/images.zip
+tui-form-hint-send-uid = Suggerimento: UID come 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Suggerimento: nome di un nodo configurato (es. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = impossibile attivare la modalità raw del terminale
+tui-error-terminal-alt-screen = impossibile entrare nella schermata alternativa del terminale

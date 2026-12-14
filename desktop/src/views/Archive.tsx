@@ -397,7 +397,7 @@ function InstanceRow({
         </div>
         <div className="row-sub">
           {t("desktop-archive-instance-meta", {
-            bytes: formatBytes(instance.file_size_bytes),
+            bytes: formatBytes(instance.file_size_bytes, locale),
             ts: instance.transfer_syntax_uid ?? "—",
             imported: new Date(instance.imported_at).toLocaleString(locale),
           })}

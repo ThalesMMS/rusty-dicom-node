@@ -1273,3 +1273,29 @@ summary-failures = Fehler:
 summary-logs = Protokolle:
 summary-unserializable = <nicht serialisierbar>
 summary-log-lines = Zeilen { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp wurde mit einem Fehler beendet: { $error }
+format-number = { $n }
+common-image = Bild
+common-not-applicable = (n/a)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = lokaler AE-Fallback
+tui-form-hint-modality = Hinweis: optional; A-Z/0-9 (z. B. CT, MR, US)
+tui-form-hint-query-sop-uid = Hinweis: optional; numerische UID mit Punkten, z. B. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Hinweis: für die Ebenen Series/Image erforderlich; z. B. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Hinweis: für die Ebene Image erforderlich; z. B. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Hinweis: beide Daten (YYYYMMDD) für einen Bereich angeben, z. B. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Hinweis: numerische UID mit Punkten (z. B. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Hinweis: für Serien-/Bildebene erforderlich (z. B. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Hinweis: für die Bildebene erforderlich (SOP Instance UID)
+tui-form-hint-retrieve-destination = Hinweis: Ziel-AE überschreiben (Standard: lokales AE)
+tui-form-hint-import-path = Hinweis: z. B. /path/to/study-folder oder /path/to/images.zip
+tui-form-hint-send-uid = Hinweis: UID wie 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Hinweis: Name eines konfigurierten Knotens (z. B. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = Terminal-Raw-Modus konnte nicht aktiviert werden
+tui-error-terminal-alt-screen = alternativen Terminalbildschirm konnte nicht geöffnet werden

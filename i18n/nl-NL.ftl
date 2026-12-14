@@ -1263,3 +1263,29 @@ summary-failures = Mislukt:
 summary-logs = Logboeken:
 summary-unserializable = <niet serialiseerbaar>
 summary-log-lines = regels { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp beëindigd met fout: { $error }
+format-number = { $n }
+common-image = Afbeelding
+common-not-applicable = (n.v.t.)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = lokale AE-fallback
+tui-form-hint-modality = Tip: optioneel; A-Z/0-9 (bijv. CT, MR, US)
+tui-form-hint-query-sop-uid = Tip: optioneel; numerieke UID met punten, bijv. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Tip: vereist voor de niveaus Series/Image; bijv. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Tip: vereist voor het niveau Image; bijv. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Tip: vul beide datumsvelden (YYYYMMDD) in om een bereik te filteren, bijv. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Tip: numerieke UID met punten (bijv. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Tip: vereist voor serie-/beeldniveau (bijv. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Tip: vereist voor beeldniveau (SOP Instance UID)
+tui-form-hint-retrieve-destination = Tip: overschrijft de bestemmings-AE (standaard: lokale AE)
+tui-form-hint-import-path = Tip: bijv. /path/to/study-folder of /path/to/images.zip
+tui-form-hint-send-uid = Tip: UID zoals 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Tip: naam van een geconfigureerd knooppunt (bijv. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = kan terminalmodus raw niet activeren
+tui-error-terminal-alt-screen = kan het alternatieve terminalscherm niet openen

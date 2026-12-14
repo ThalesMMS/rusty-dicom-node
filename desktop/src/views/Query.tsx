@@ -205,9 +205,9 @@ export default function Query({ onActivity }: Props) {
               <div className="field">
                 <label>{t("desktop-query-level")}</label>
                 <select value={level} onChange={(e) => setLevel(e.target.value as QueryLevel)}>
-                    <option value="Study">{t("common-study")}</option>
+                  <option value="Study">{t("common-study")}</option>
                   <option value="Series">{t("common-series")}</option>
-                  <option value="Image">Image</option>
+                  <option value="Image">{t("common-image")}</option>
                 </select>
               </div>
               <div className="field">

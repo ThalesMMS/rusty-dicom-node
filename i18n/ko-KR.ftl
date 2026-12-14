@@ -1273,3 +1273,29 @@ summary-failures = 실패:
 summary-logs = 로그:
 summary-unserializable = <직렬화 불가>
 summary-log-lines = 줄 { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp 오류로 종료됨: { $error }
+format-number = { $n }
+common-image = 이미지
+common-not-applicable = (해당 없음)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = 로컬 AE 대체값
+tui-form-hint-modality = 힌트: 선택 사항; A-Z/0-9(예: CT, MR, US)
+tui-form-hint-query-sop-uid = 힌트: 선택 사항; 숫자와 점으로 된 UID(예: 1.2.840.10008.5.1.4.1.1.2)
+tui-form-hint-query-study-uid = 힌트: Series/Image 수준에서 필수(예: 1.2.840.113619.2.55.3.604688433.123)
+tui-form-hint-query-series-uid = 힌트: Image 수준에서 필수(예: 1.2.840.113619.2.55.3.604688433.456)
+tui-form-hint-query-date-range = 힌트: 범위를 필터링하려면 두 날짜(YYYYMMDD)를 모두 입력(예: 20240101 .. 20241231)
+tui-form-hint-retrieve-study-uid = 힌트: 숫자와 점으로 된 UID(예: 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = 힌트: 시리즈/이미지 수준에서 필수(예: 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = 힌트: 이미지 수준에서 필수(SOP Instance UID)
+tui-form-hint-retrieve-destination = 힌트: 대상 AE 재정의(기본값: 로컬 AE)
+tui-form-hint-import-path = 힌트: 예: /path/to/study-folder 또는 /path/to/images.zip
+tui-form-hint-send-uid = 힌트: 다음과 같은 UID: 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = 힌트: 구성된 노드 이름(예: pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = 터미널 raw 모드를 활성화하지 못했습니다
+tui-error-terminal-alt-screen = 터미널 대체 화면으로 전환하지 못했습니다

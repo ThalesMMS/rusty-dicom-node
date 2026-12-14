@@ -1299,3 +1299,29 @@ summary-failures = Збої:
 summary-logs = Журнали:
 summary-unserializable = <не серіалізується>
 summary-log-lines = рядки { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp завершився з помилкою: { $error }
+format-number = { $n }
+common-image = Зображення
+common-not-applicable = (н/з)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = резервний локальний AE
+tui-form-hint-modality = Підказка: необов’язково; A-Z/0-9 (напр. CT, MR, US)
+tui-form-hint-query-sop-uid = Підказка: необов’язково; числовий UID із крапками, напр. 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = Підказка: обов’язково для рівнів Series/Image; напр. 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = Підказка: обов’язково для рівня Image; напр. 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = Підказка: задайте обидві дати (YYYYMMDD), щоб відфільтрувати діапазон, напр. 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = Підказка: числовий UID із крапками (напр. 1.2.840.113619.2.55.3.604688)
+tui-form-hint-retrieve-series-uid = Підказка: обов’язково для рівня серії/зображення (напр. 1.2.3.4.5)
+tui-form-hint-retrieve-instance-uid = Підказка: обов’язково для рівня зображення (SOP Instance UID)
+tui-form-hint-retrieve-destination = Підказка: перевизначає AE призначення (типово: локальний AE)
+tui-form-hint-import-path = Підказка: напр. /path/to/study-folder або /path/to/images.zip
+tui-form-hint-send-uid = Підказка: UID, напр. 1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = Підказка: назва налаштованого вузла (напр. pacs1)
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = не вдалося ввімкнути raw-режим термінала
+tui-error-terminal-alt-screen = не вдалося перейти до альтернативного екрана термінала

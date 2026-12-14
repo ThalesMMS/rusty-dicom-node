@@ -467,7 +467,7 @@ pub(in crate::tui) fn format_instance_detail(instance: &LocalInstance) -> Text<'
     lines.push(detail_line(&tr("tui.field.path"), instance.source_path.clone()));
     lines.push(detail_line(
         &tr("common.bytes"),
-        instance.file_size_bytes.to_string(),
+        crate::i18n::format_number(instance.file_size_bytes),
     ));
     lines.push(detail_line(&tr("tui-field-sha256"), instance.sha256.clone()));
     lines.push(detail_line(
@@ -557,7 +557,7 @@ pub(in crate::tui) fn format_query_result_detail(
 
     if has_uid {
         lines.push(Line::from(""));
-        lines.push(detail_section_heading("UIDs:"));
+        lines.push(detail_section_heading(&tr("tui-detail-uids")));
         push_optional_detail_line(
             &mut lines,
             tr("tui.form.field-study-uid"),

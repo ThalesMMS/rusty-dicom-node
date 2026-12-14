@@ -1273,3 +1273,29 @@ summary-failures = 失败：
 summary-logs = 日志：
 summary-unserializable = <无法序列化>
 summary-log-lines = 行 { $start }-{ $end }
+cli-msg-storage-scp-error = storage-scp 出错退出：{ $error }
+format-number = { $n }
+common-image = 图像
+common-not-applicable = (不适用)
+tui-detail-uids = UIDs:
+tui-form-placeholder-import-path = folder|file|zip
+tui-form-placeholder-local-ae = 本地 AE 回退值
+tui-form-hint-modality = 提示：可选；A-Z/0-9（例如 CT、MR、US）
+tui-form-hint-query-sop-uid = 提示：可选；数字和点组成的 UID，例如 1.2.840.10008.5.1.4.1.1.2
+tui-form-hint-query-study-uid = 提示：Series/Image 级别必填，例如 1.2.840.113619.2.55.3.604688433.123
+tui-form-hint-query-series-uid = 提示：Image 级别必填，例如 1.2.840.113619.2.55.3.604688433.456
+tui-form-hint-query-date-range = 提示：设置两个日期（YYYYMMDD）以筛选范围，例如 20240101 .. 20241231
+tui-form-hint-retrieve-study-uid = 提示：数字和点组成的 UID（例如 1.2.840.113619.2.55.3.604688）
+tui-form-hint-retrieve-series-uid = 提示：序列/图像级别必填（例如 1.2.3.4.5）
+tui-form-hint-retrieve-instance-uid = 提示：图像级别必填（SOP Instance UID）
+tui-form-hint-retrieve-destination = 提示：覆盖目标 AE（默认：本地 AE）
+tui-form-hint-import-path = 提示：例如 /path/to/study-folder 或 /path/to/images.zip
+tui-form-hint-send-uid = 提示：UID 示例：1.2.840.113619.2.55.3.604688433.1234.1597349123.467
+tui-form-hint-send-destination = 提示：已配置节点名称（例如 pacs1）
+tui-help-example-node = node add name=pacs ae=PACSAE host=10.0.0.10 port=104
+tui-help-example-import = import path=/data/inbox
+tui-help-example-query = query node=pacs patient_name="DOE^JOHN" date_from=20240101
+tui-help-example-retrieve = retrieve node=pacs study_uid=1.2.3.4.5 dest=DICOMNODECLIENT
+tui-help-example-send = send-study node=archive study_uid=1.2.3.4.5
+tui-error-terminal-raw-mode = 无法启用终端 raw 模式
+tui-error-terminal-alt-screen = 无法进入终端备用屏幕
