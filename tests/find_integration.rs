@@ -139,6 +139,74 @@ fn c_find_returns_filtered_study_and_series_matches() {
     });
 }
 
+// On Linux XDG_DATA_HOME isolates the CLI's real database and legacy migration.
+#[cfg(target_os = "linux")]
+#[test]
+fn cli_discloses_identifiers_only_on_explicit_export() {
+    use common::{write_valid_dicom_with_pixel_data, TestDicomSpec};
+
+    let root = tempfile::tempdir().unwrap();
+    let run = |args: &[&str]| {
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_dicom-node-client"))
+            .env("XDG_DATA_HOME", root.path())
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "CLI command failed");
+        String::from_utf8(output.stdout).unwrap()
+    };
+    let server = QueryScp::builder()
+        .unwrap()
+        .matches(query_fixtures())
+        .spawn()
+        .unwrap();
+    let node = server.remote_node("query-scp");
+    run(&[
+        "node",
+        "add",
+        "--name",
+        &node.name,
+        "--host",
+        &node.host,
+        "--port",
+        &node.port.to_string(),
+        "--ae-title",
+        &node.ae_title,
+    ]);
+    let query = ["query", "--node", &node.name, "--patient-id", "MRN-001"];
+    let human = run(&query);
+    assert!(human.contains("modality=CT"));
+    let json = run(&[&query[..], &["--json"]].concat());
+    let summary: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(summary["counts"]["matched"], 1);
+    let uid = "1.2.826.0.1.3680043.10.200.1";
+    for field in ["ALPHA^ONE", "MRN-001", "ACC-001", "CT HEAD", uid] {
+        assert!(!human.contains(field) && !json.contains(field));
+    }
+    for format in ["json", "csv"] {
+        let file = root.path().join(format);
+        let output = run(&[
+            &query[..],
+            &["--export", format, "--out", file.to_str().unwrap()],
+        ]
+        .concat());
+        assert!(output.is_empty());
+        assert!(std::fs::read_to_string(file).unwrap().contains(uid));
+    }
+    server.stop().unwrap();
+
+    let file = root.path().join("input.dcm");
+    let spec = TestDicomSpec::new(uid, format!("{uid}.1"), format!("{uid}.1.1"));
+    write_valid_dicom_with_pixel_data(&file, &spec).unwrap();
+    run(&["import", file.to_str().unwrap()]);
+    let studies = run(&["local", "studies"]);
+    let series = run(&["local", "series", uid]);
+    assert!(studies.contains("series=1") && series.contains("instances=1"));
+    assert!(!studies.contains(uid) && !studies.contains("TEST^PATIENT"));
+    assert!(!series.contains(uid));
+    assert!(!run(&["local", "series", "1.2.999"]).contains("1.2.999"));
+}
+
 fn query_fixtures() -> Vec<QueryMatch> {
     let mut study_1 = study_match("1.2.826.0.1.3680043.10.200.1");
     study_1.patient_name = Some("ALPHA^ONE".to_string());

@@ -32,6 +32,11 @@ fn importing_zip_with_zip_slip_paths_rejects_unsafe_entries_and_does_not_write_o
             .expect("start absolute path entry");
         zip.write_all(b"not-a-dicom").expect("write absolute bytes");
 
+        for name in [r"C:\drive.dcm", r"\\server\share\unc.dcm", r"\root.dcm"] {
+            zip.start_file(name, options).expect("start Windows path");
+            zip.write_all(b"not-a-dicom").expect("write Windows path");
+        }
+
         zip.finish().expect("finish zip");
 
         let report = services
@@ -44,8 +49,8 @@ fn importing_zip_with_zip_slip_paths_rejects_unsafe_entries_and_does_not_write_o
         assert_eq!(report.duplicates, 0);
         assert_eq!(report.invalid_dicom, 0);
 
-        // Both entries should be rejected as unreadable/unsafe.
-        assert_eq!(report.unreadable, 2);
+        // Reject absolute paths from either platform, even on a different host.
+        assert_eq!(report.unreadable, 5);
 
         // Ensure nothing was written outside the temp dir.
         let escaped = services.temp_dir.path().join("escape.dcm");

@@ -18,7 +18,7 @@ fn zip_entry_path_collision_is_rejected_without_overwriting() {
         );
         spec.pixel_byte = 0x62;
 
-        // Create one valid DICOM file which we will include twice under the same ZIP entry name.
+        // Only the first entry for the normalized path should be imported.
         let source = write_valid_dicom_with_pixel_data(
             &services.temp_dir.path().join("zip-source").join("one.dcm"),
             &spec,
@@ -46,7 +46,9 @@ fn zip_entry_path_collision_is_rejected_without_overwriting() {
         // path string. Importer should reject it and must not overwrite.
         zip.start_file("./same-path.dcm", options)
             .expect("start zip entry 2");
-        zip.write_all(&bytes).expect("write zip entry 2 bytes");
+        // Different content ensures a content duplicate cannot mask a missed collision.
+        zip.write_all(b"not-a-dicom")
+            .expect("write zip entry 2 bytes");
 
         zip.finish().expect("finish zip");
 
@@ -60,6 +62,8 @@ fn zip_entry_path_collision_is_rejected_without_overwriting() {
         assert_eq!(report.accepted, 1);
         // Second entry is rejected before DICOM parsing due to path collision.
         assert_eq!(report.duplicates, 1);
+        assert_eq!(report.duplicate_by_sop_instance_uid, 0);
+        assert_eq!(report.duplicate_by_sha256, 0);
         assert_eq!(report.invalid_dicom, 0);
         assert_eq!(report.unreadable, 0);
 

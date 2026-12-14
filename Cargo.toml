@@ -36,7 +36,7 @@ unicode-segmentation = "1"
 unicode-width = "0.2"
 uuid = { version = "1", features = ["v4", "serde"] }
 walkdir = "2"
-zip = "2"
+zip = "9.0.5"
 ipnet = "2"
 signal-hook = "0.3"
 
@@ -44,7 +44,9 @@ dicom-core = "0.9.1"
 dicom-dictionary-std = "0.9.0"
 dicom-encoding = "0.9.1"
 dicom-object = "0.9.1"
-dicom-transfer-syntax-registry = "0.9.0"
+# No pixel codecs are enabled. The default rayon feature pulls optional
+# JPEG XL dependencies into both lockfiles even when no decoder is built.
+dicom-transfer-syntax-registry = { version = "0.9.0", default-features = false }
 dicom-ul = "0.9.1"
 
 [dev-dependencies]

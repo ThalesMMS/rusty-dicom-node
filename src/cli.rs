@@ -222,6 +222,12 @@ pub struct QueryArgs {
     #[arg(long, help = "cli-arg-node")]
     pub node: String,
 
+    #[arg(long, value_enum, conflicts_with = "json", help = "cli-arg-export", value_name = "cli-value-name-format")]
+    pub export: Option<LocalExportFormat>,
+
+    #[arg(long, requires = "export", help = "cli-arg-out", value_name = "cli-value-name-file")]
+    pub out: Option<PathBuf>,
+
     #[arg(long, help = "cli-arg-json")]
     pub json: bool,
     #[arg(long, value_enum, default_value_t = QueryModel::StudyRoot, help = "cli-arg-model")]

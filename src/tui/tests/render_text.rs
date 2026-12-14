@@ -588,12 +588,12 @@ fn format_study_row_formats_dates_for_locale() {
 
     pin_locale("en-US");
     let en = format_study_row(&study);
-    assert!(en.contains("03/09/2024"), "en-US row: {en}");
-    assert!(!en.contains("20240309"), "en-US should not show raw DA: {en}");
+    assert!(en.contains("03/09/2024"), "missing en-US study date");
+    assert!(!en.contains("20240309"), "en-US should not show raw DA");
 
     pin_locale("pt-BR");
     let pt = format_study_row(&study);
-    assert!(pt.contains("09/03/2024"), "pt-BR row: {pt}");
+    assert!(pt.contains("09/03/2024"), "missing pt-BR study date");
     crate::i18n::set_thread_locale(None);
 }
 

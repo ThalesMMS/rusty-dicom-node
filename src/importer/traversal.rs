@@ -194,12 +194,22 @@ impl Importer {
                     progress(report.scanned_files as u64, Some(total_entries));
                 }
 
-                let safe_name = match entry.enclosed_name() {
-                    Some(name) => name.to_path_buf(),
+                // zip 9 can strip roots and drive prefixes during normalization.
+                // Reject these names before accepting the normalized relative path.
+                let safe_name = match entry
+                    .name()
+                    .ok()
+                    .filter(|name| {
+                        !name.starts_with(['/', '\\']) && name.as_bytes().get(1) != Some(&b':')
+                    })
+                    .and_then(|_| entry.enclosed_name())
+                    .filter(|name| !name.as_os_str().is_empty())
+                {
+                    Some(name) => name,
                     None => {
                         record_unreadable_with_warning(
                             &mut report,
-                            format!("zip://{}!{}", path.display(), entry.name()),
+                            format!("zip://{}#{}", path.display(), i),
                             ImportRejectionReason::UnsafeZipPath(crate::error::msg(
                                 "error-import-unsafe-zip-path",
                             )),
@@ -209,17 +219,17 @@ impl Importer {
                 };
 
                 if !seen_entry_paths.insert(safe_name.clone()) {
-                    record_unreadable_with_warning(
-                        &mut report,
-                        format!("zip://{}!{}", path.display(), safe_name.display()),
-                        ImportRejectionReason::DuplicateZipPath({
-                            let path = safe_name.display().to_string();
-                            crate::error::msg_with(
-                                "error-import-duplicate-zip-path",
-                                [("path", path.as_str())],
-                            )
-                        }),
-                    );
+                    // This is a path collision, not a SOP UID or content match.
+                    report.duplicates += 1;
+                    let name = safe_name.display().to_string();
+                    let reason = ImportRejectionReason::DuplicateZipPath(crate::error::msg_with(
+                        "error-import-duplicate-zip-path",
+                        [("path", name.as_str())],
+                    ));
+                    report
+                        .failures
+                        .push(format!("zip://{}#{i}: {reason}", path.display()));
+                    warn!(entry_index = i, "rejecting duplicate ZIP entry path");
                     continue;
                 }
 

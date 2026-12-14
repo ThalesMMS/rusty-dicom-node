@@ -140,10 +140,16 @@ cargo run -- query \
   --modality CT
 ```
 
-If you want machine-readable output:
+The default CLI listings for `query`, `local studies` and `local series` omit
+patient names, DICOM UIDs, dates and descriptions. Use the TUI to inspect
+identifiers or request an explicit export to a protected location.
+Exports contain sensitive data and go to stdout if you omit `--out`.
+
+Use `--json` for the operation summary or `--export` for matching records.
 
 ```bash
 cargo run -- query --node pacs --patient-name "DOE^JOHN" --json
+cargo run -- query --node pacs --modality CT --export json --out matches.json
 ```
 
 ### 4) Retrieve a study (C-MOVE)

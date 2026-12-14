@@ -1,7 +1,7 @@
 use std::io::Write;
 use std::path::Path;
 
-use crate::models::{SeriesSummary, StudySummary};
+use crate::models::{QueryMatch, SeriesSummary, StudySummary};
 
 pub enum ExportTarget {
     Stdout,
@@ -20,7 +20,14 @@ impl ExportTarget {
         match self {
             ExportTarget::Stdout => Ok(Box::new(std::io::stdout())),
             ExportTarget::File(path) => {
-                let f = std::fs::File::create(path).map_err(|e| {
+                let mut options = std::fs::OpenOptions::new();
+                options.write(true).create(true).truncate(true);
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::OpenOptionsExt;
+                    options.mode(0o600);
+                }
+                let f = options.open(path).map_err(|e| {
                     let displayed = path.display().to_string();
                     let err = e.to_string();
                     anyhow::anyhow!(
@@ -35,6 +42,32 @@ impl ExportTarget {
             }
         }
     }
+}
+
+/// Full C-FIND matches are only written on explicit export.
+pub fn export_query(
+    format: crate::cli::LocalExportFormat,
+    results: &[QueryMatch],
+    out: Option<&Path>,
+) -> anyhow::Result<()> {
+    use crate::cli::LocalExportFormat;
+
+    let mut writer = ExportTarget::from_optional_path(out).open_writer()?;
+    match format {
+        LocalExportFormat::Json => {
+            serde_json::to_writer_pretty(&mut writer, results)?;
+            writeln!(writer)?;
+        }
+        LocalExportFormat::Csv => {
+            let mut csv = csv::Writer::from_writer(&mut writer);
+            for row in results {
+                csv.serialize(row)?;
+            }
+            csv.flush()?;
+        }
+    }
+    writer.flush()?;
+    Ok(())
 }
 
 pub fn export_studies_json(studies: &[StudySummary], target: ExportTarget) -> anyhow::Result<()> {

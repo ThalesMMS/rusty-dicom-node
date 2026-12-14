@@ -39,7 +39,9 @@ dicom-node local studies --study-date "20240101-20240201"
 
 ### Export
 
-The CLI supports exporting the study listing:
+The default study and series listings omit patient names, UIDs, dates and
+descriptions. Use the TUI to inspect these fields or explicitly export
+the records to a protected location.
 
 ```bash
 # Export as JSON

@@ -143,17 +143,27 @@ rusty-dicom-node query --node <NODE_NAME> --level study --study-date 20250101-20
 
 ### Human-readable output (default)
 
-By default, results are printed in a human-readable format.
+The CLI numbers each match and shows its level and modality. Use the TUI
+for interactive inspection of patient details and UIDs.
 
 ### JSON output
 
-If supported, use `--json`:
+Use `--json` for the operation summary. The query criteria in this summary
+include only the model and level.
 
 ```bash
 rusty-dicom-node query --node <NODE_NAME> --level study --json
 ```
 
-This is useful for scripting.
+### Exporting matches
+
+Use `--export json` or `--export csv` to obtain full matches, including
+identifiers for retrieval. Protect the output as patient data. Omitting
+`--out` writes the records to stdout, where a job runner may log them.
+
+```bash
+dicom-node-client query --node pacs --level study --export json --out matches.json
+```
 
 ## Limitations and gotchas
 

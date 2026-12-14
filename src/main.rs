@@ -6,7 +6,7 @@ pub use dicom_node_client::{
 use dicom_node_client::{
     cli::{Cli, Commands, LocalCommand, NodeCommand, SendCommand},
     config::AppPaths,
-    export::{export_series, export_studies},
+    export::{export_query, export_series, export_studies},
     filters::{SeriesFilters, StudyFilters},
     models::{MoveRequest, QueryCriteria},
     services::{AppServices, NodeDraftValues, NodePatchCliValues},
@@ -289,86 +289,56 @@ fn main() -> anyhow::Result<()> {
             let query_result = services.query_cancellable(&args.node, &criteria, &cancel_flag);
             let duration_ms = started_at.elapsed().as_millis() as u64;
 
+            // Only include non-identifying fields in both success and failure summaries.
+            let summary_criteria = serde_json::json!({
+                "model": criteria.model,
+                "level": criteria.level,
+            });
             match query_result {
                 Ok(results) => {
+                    if let Some(format) = args.export {
+                        return export_query(format, &results, args.out.as_deref());
+                    }
+
+                    let node = services.get_node(&args.node)?;
+                    let summary = dicom_node_client::summary::OperationSummary {
+                        version: dicom_node_client::summary::OperationSummary::VERSION,
+                        kind: dicom_node_client::summary::OperationKind::QueryFind,
+                        peer: Some(dicom_node_client::summary::NetworkPeer {
+                            host: node.host,
+                            port: node.port,
+                        }),
+                        ae_titles: Some(dicom_node_client::summary::DicomAETitles {
+                            calling: services.config.local_ae_title.clone(),
+                            called: node.ae_title,
+                            move_destination: None,
+                        }),
+                        criteria: Some(summary_criteria),
+                        duration_ms,
+                        status: dicom_node_client::summary::OperationStatus::Success,
+                        counts: dicom_node_client::summary::OperationCounts {
+                            matched: Some(results.len() as u64),
+                            ..Default::default()
+                        },
+                        failures: Vec::new(),
+                        logs: vec![dicom_node_client::summary::LogReference {
+                            path: log_path.display().to_string(),
+                            correlation_id: None,
+                            line_range: None,
+                        }],
+                    };
                     if args.json {
-                        let node = services.get_node(&args.node)?;
-                        let summary = dicom_node_client::summary::OperationSummary {
-                            version: dicom_node_client::summary::OperationSummary::VERSION,
-                            kind: dicom_node_client::summary::OperationKind::QueryFind,
-                            peer: Some(dicom_node_client::summary::NetworkPeer {
-                                host: node.host,
-                                port: node.port,
-                            }),
-                            ae_titles: Some(dicom_node_client::summary::DicomAETitles {
-                                calling: services.config.local_ae_title.clone(),
-                                called: node.ae_title,
-                                move_destination: None,
-                            }),
-                            criteria: Some(serde_json::to_value(&criteria)?),
-                            duration_ms,
-                            status: dicom_node_client::summary::OperationStatus::Success,
-                            counts: dicom_node_client::summary::OperationCounts {
-                                matched: Some(results.len() as u64),
-                                ..Default::default()
-                            },
-                            failures: Vec::new(),
-                            logs: vec![dicom_node_client::summary::LogReference {
-                                path: log_path.display().to_string(),
-                                correlation_id: None,
-                                line_range: None,
-                            }],
-                        };
                         println!("{}", serde_json::to_string_pretty(&summary)?);
                     } else {
                         println!("{}", t_n("cli-msg-results-count", "count", results.len() as i64));
-                        for item in &results {
-                            let date = item
-                                .study_date
-                                .as_deref()
-                                .map(dicom_node_client::i18n::format_operator_date)
-                                .filter(|s| !s.is_empty())
-                                .unwrap_or_else(|| "-".to_string());
+                        for (index, item) in results.iter().enumerate() {
                             println!(
-                                "- level={} patient={} study_uid={} series_uid={} sop_uid={} date={} modality={} desc={}",
+                                "#{} | level={} | modality={}",
+                                index + 1,
                                 item.level,
-                                item.patient_name.clone().unwrap_or_else(|| "-".to_string()),
-                                item.study_instance_uid.clone().unwrap_or_else(|| "-".to_string()),
-                                item.series_instance_uid.clone().unwrap_or_else(|| "-".to_string()),
-                                item.sop_instance_uid.clone().unwrap_or_else(|| "-".to_string()),
-                                date,
-                                item.modality.clone().unwrap_or_else(|| "-".to_string()),
-                                item.study_description.clone().unwrap_or_else(|| "-".to_string()),
+                                item.modality.as_deref().unwrap_or("-"),
                             );
                         }
-
-                        let node = services.get_node(&args.node)?;
-                        let summary = dicom_node_client::summary::OperationSummary {
-                            version: dicom_node_client::summary::OperationSummary::VERSION,
-                            kind: dicom_node_client::summary::OperationKind::QueryFind,
-                            peer: Some(dicom_node_client::summary::NetworkPeer {
-                                host: node.host,
-                                port: node.port,
-                            }),
-                            ae_titles: Some(dicom_node_client::summary::DicomAETitles {
-                                calling: services.config.local_ae_title.clone(),
-                                called: node.ae_title,
-                                move_destination: None,
-                            }),
-                            criteria: Some(serde_json::to_value(&criteria)?),
-                            duration_ms,
-                            status: dicom_node_client::summary::OperationStatus::Success,
-                            counts: dicom_node_client::summary::OperationCounts {
-                                matched: Some(results.len() as u64),
-                                ..Default::default()
-                            },
-                            failures: Vec::new(),
-                            logs: vec![dicom_node_client::summary::LogReference {
-                                path: log_path.display().to_string(),
-                                correlation_id: None,
-                                line_range: None,
-                            }],
-                        };
                         println!();
                         println!(
                             "{}",
@@ -390,7 +360,7 @@ fn main() -> anyhow::Result<()> {
                             called: node.ae_title,
                             move_destination: None,
                         }),
-                        criteria: Some(serde_json::to_value(&criteria)?),
+                        criteria: Some(summary_criteria),
                         duration_ms,
                         status: dicom_node_client::summary::OperationStatus::Failure,
                         counts: Default::default(),
@@ -453,7 +423,7 @@ fn main() -> anyhow::Result<()> {
                             called: node.ae_title,
                             move_destination: Some(resolved_destination),
                         }),
-                        criteria: Some(serde_json::to_value(&request)?),
+                        criteria: Some(serde_json::json!({"model": request.model, "level": request.level})),
                         duration_ms,
                         status: dicom_node_client::summary::OperationStatus::Failure,
                         counts: Default::default(),
@@ -493,7 +463,7 @@ fn main() -> anyhow::Result<()> {
                     called: node.ae_title,
                     move_destination: Some(resolved_destination),
                 }),
-                criteria: Some(serde_json::to_value(&request)?),
+                criteria: Some(serde_json::json!({"model": request.model, "level": request.level})),
                 duration_ms,
                 status: if outcome.final_status == 0x0000 {
                     dicom_node_client::summary::OperationStatus::Success
@@ -556,10 +526,7 @@ fn main() -> anyhow::Result<()> {
                                 called: node.ae_title,
                                 move_destination: None,
                             }),
-                            criteria: Some(serde_json::json!({
-                                "scope": "study",
-                                "study_instance_uid": args.study_instance_uid,
-                            })),
+                            criteria: Some(serde_json::json!({"scope": "study"})),
                             duration_ms,
                             status: if outcome.failed > 0 {
                                 dicom_node_client::summary::OperationStatus::Warning
@@ -612,10 +579,7 @@ fn main() -> anyhow::Result<()> {
                                 called: node.ae_title,
                                 move_destination: None,
                             }),
-                            criteria: Some(serde_json::json!({
-                                "scope": "study",
-                                "study_instance_uid": args.study_instance_uid,
-                            })),
+                            criteria: Some(serde_json::json!({"scope": "study"})),
                             duration_ms,
                             status: dicom_node_client::summary::OperationStatus::Failure,
                             counts: Default::default(),
@@ -670,10 +634,7 @@ fn main() -> anyhow::Result<()> {
                                 called: node.ae_title,
                                 move_destination: None,
                             }),
-                            criteria: Some(serde_json::json!({
-                                "scope": "series",
-                                "series_instance_uid": args.series_instance_uid,
-                            })),
+                            criteria: Some(serde_json::json!({"scope": "series"})),
                             duration_ms,
                             status: if outcome.failed > 0 {
                                 dicom_node_client::summary::OperationStatus::Warning
@@ -726,10 +687,7 @@ fn main() -> anyhow::Result<()> {
                                 called: node.ae_title,
                                 move_destination: None,
                             }),
-                            criteria: Some(serde_json::json!({
-                                "scope": "series",
-                                "series_instance_uid": args.series_instance_uid,
-                            })),
+                            criteria: Some(serde_json::json!({"scope": "series"})),
                             duration_ms,
                             status: dicom_node_client::summary::OperationStatus::Failure,
                             counts: Default::default(),
@@ -793,38 +751,13 @@ fn main() -> anyhow::Result<()> {
                 } else if studies.is_empty() {
                     println!("{}", t("cli-msg-no-local-studies"));
                 } else {
-                    for study in studies {
+                    for (index, study) in studies.iter().enumerate() {
                         println!(
-                            "{}",
-                            t_owned(
-                                "cli-msg-local-study-row",
-                                &[
-                                    ("uid", study.study_instance_uid),
-                                    (
-                                        "patient",
-                                        study.patient_name.unwrap_or_else(|| "-".to_string()),
-                                    ),
-                                    (
-                                        "date",
-                                        study
-                                            .study_date
-                                            .as_deref()
-                                            .map(dicom_node_client::i18n::format_operator_date)
-                                            .filter(|s| !s.is_empty())
-                                            .unwrap_or_else(|| "-".to_string()),
-                                    ),
-                                    (
-                                        "desc",
-                                        study.study_description.unwrap_or_else(|| "-".to_string()),
-                                    ),
-                                    (
-                                        "modalities",
-                                        study.modalities.unwrap_or_else(|| "-".to_string()),
-                                    ),
-                                    ("series", study.series_count.to_string()),
-                                    ("instances", study.instance_count.to_string()),
-                                ],
-                            )
+                            "#{} | modalities={} | series={} | instances={}",
+                            index + 1,
+                            study.modalities.as_deref().unwrap_or("-"),
+                            study.series_count,
+                            study.instance_count,
                         );
                     }
                 }
@@ -856,22 +789,15 @@ fn main() -> anyhow::Result<()> {
                 if let Some(format) = args.export {
                     export_series(format, &series, args.out.as_deref())?;
                 } else if series.is_empty() {
-                    println!(
-                        "{}",
-                        t_owned(
-                            "cli-msg-no-local-series",
-                            &[("uid", args.study_instance_uid.clone())],
-                        )
-                    );
+                    println!("{}", t_n("cli-msg-results-count", "count", 0));
                 } else {
-                    for row in series {
+                    for (index, row) in series.iter().enumerate() {
                         println!(
-                            "{} | modality={} | number={} | desc={} | instances={}",
-                            row.series_instance_uid,
-                            row.modality.unwrap_or_else(|| "-".to_string()),
-                            row.series_number.unwrap_or_else(|| "-".to_string()),
-                            row.series_description.unwrap_or_else(|| "-".to_string()),
-                            row.instance_count
+                            "#{} | modality={} | number={} | instances={}",
+                            index + 1,
+                            row.modality.as_deref().unwrap_or("-"),
+                            row.series_number.as_deref().unwrap_or("-"),
+                            row.instance_count,
                         );
                     }
                 }

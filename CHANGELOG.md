@@ -6,6 +6,11 @@ The repository has not published a GitHub release yet, so changes accumulate und
 
 ## [Unreleased]
 
+### Security
+- Updated ZIP handling, browser tooling and desktop dependencies. Backported the GLib iterator fix for GTK 3 and removed unused JPEG XL packages from both Rust lockfiles.
+- Removed patient names, dates, descriptions and DICOM identifiers from default CLI result listings. Query and retrieve summaries retain only the model and level in their criteria. Send summaries retain the scope.
+- Added explicit `query --export json|csv` for full C-FIND matches. Use `--out` to keep sensitive results out of stdout.
+
 ### Added
 - Introduced the source-first CLI surface for remote node management, import, query, retrieve, send, local inventory, and `storage-scp` workflows.
 - Added discoverable Detail pane scrolling via a header hint for PageUp/PageDown and subtle ▲/▼ overflow indicators when more content exists above/below.

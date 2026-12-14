@@ -29,6 +29,10 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 [dev-dependencies]
 tempfile = "3"
 
+# GTK 3 requires glib 0.18. See vendor/GLIB.md for the upstream safety fix.
+[patch.crates-io]
+glib = { path = "vendor/glib-0.18.5" }
+
 [profile.release]
 strip = true
 lto = true
